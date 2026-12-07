@@ -57,12 +57,13 @@ function escapeHtml(text) {
 
 async function search() {
   const query = buildQuery();
+  const sort = document.getElementById('sort').value;
   searchBtn.disabled = true;
   statusEl.textContent = 'Searching GitHub…';
   resultsEl.innerHTML = '';
 
   try {
-    const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=updated&order=desc&per_page=24`;
+    const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=${sort}&order=desc&per_page=24`;
     const res = await fetch(url, { headers: { Accept: 'application/vnd.github+json' } });
 
     if (res.status === 403) {
@@ -76,7 +77,7 @@ async function search() {
       statusEl.textContent = 'No open issues matched. Try a different label or remove the keyword.';
       return;
     }
-    statusEl.textContent = `Found ${data.total_count.toLocaleString()} matching issues — showing the ${data.items.length} most recently updated.`;
+    statusEl.textContent = `Found ${data.total_count.toLocaleString()} matching issues — showing ${data.items.length}.`;
     renderIssues(data.items);
   } catch (err) {
     statusEl.textContent = `Something went wrong: ${err.message}`;
