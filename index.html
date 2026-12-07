@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Issue Finder — Find your first open-source contribution</title>
+<meta name="description" content="Search GitHub for beginner-friendly issues labeled good first issue, help wanted, and documentation. Built for MLH Global Hack Week: Open Source Week.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+<header class="hero">
+  <h1>🌱 First Issue Finder</h1>
+  <p class="tagline">Find your first open-source contribution on GitHub — no experience required.</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Search controls">
+    <div class="control">
+      <label for="language">Language</label>
+      <select id="language">
+        <option value="">Any language</option>
+        <option>JavaScript</option>
+        <option>Python</option>
+        <option>TypeScript</option>
+        <option>Java</option>
+        <option>Go</option>
+        <option>Rust</option>
+        <option>C++</option>
+        <option>HTML</option>
+        <option>CSS</option>
+      </select>
+    </div>
+    <div class="control">
+      <label for="label">Issue label</label>
+      <select id="label">
+        <option value="good first issue">good first issue</option>
+        <option value="help wanted">help wanted</option>
+        <option value="documentation">documentation</option>
+        <option value="beginner friendly">beginner friendly</option>
+        <option value="easy">easy</option>
+      </select>
+    </div>
+    <div class="control grow">
+      <label for="keyword">Keyword (optional)</label>
+      <input id="keyword" type="text" placeholder="e.g. react, cli, docs…">
+    </div>
+    <button id="searchBtn" type="button">Search issues</button>
+  </section>
+
+  <p id="status" class="status" role="status">Pick a language and label, then search. Results come live from the GitHub Search API.</p>
+
+  <section id="results" class="results" aria-label="Search results"></section>
+
+  <section class="tips">
+    <h2>How to make your first contribution</h2>
+    <ol>
+      <li>Pick an issue that looks interesting and read the repository's <code>CONTRIBUTING.md</code>.</li>
+      <li>Comment on the issue to let maintainers know you are working on it.</li>
+      <li>Fork the repo, create a branch, make your change, and open a pull request.</li>
+      <li>Be patient and kind in review — maintainers are volunteers too. 💚</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Built for <a href="https://ghw.mlh.com/events/open-source-copy" target="_blank" rel="noopener">MLH Global Hack Week: Open Source Week</a> · Data from the <a href="https://docs.github.com/en/rest/search" target="_blank" rel="noopener">GitHub Search API</a> · MIT License</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
